@@ -1,0 +1,49 @@
+
+#is-offline-bandeau {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ff6b6b;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  z-index: 1000
+}
+
+form {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+
+form label {
+  text-align: center;
+}
+
+form input {
+  padding-left: 16px;
+  width: 1152px;
+  max-width: 96%;
+  margin: 0 16px 16px 16px;
+  box-sizing: border-box;
+  font-size: 40px;
+  text-align: center;
+  border: none;
+  border-radius: 8px;
+}
+
+form input[type="submit"] {
+  font-size: 20px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.sessionCtnr {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
