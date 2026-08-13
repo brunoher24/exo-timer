@@ -10,6 +10,21 @@ import brasDroit from './assets/audio/bras-droit.mp3';
 import brasGauche from './assets/audio/bras-gauche.mp3';
 import lesDeuxBras from './assets/audio/les-deux-bras.mp3';
 import finEntrainement from "./assets/audio/fin-entrainement.mp3";
+import serie2 from "./assets/audio/serie-2.mp3";
+import serie3 from "./assets/audio/serie-3.mp3";
+import serie4 from "./assets/audio/serie-4.mp3";
+import serie5 from "./assets/audio/serie-5.mp3";
+import serie6 from "./assets/audio/serie-6.mp3";
+import serie7 from "./assets/audio/serie-7.mp3";
+import serie8 from "./assets/audio/serie-8.mp3";
+import serie9 from "./assets/audio/serie-9.mp3";
+import serie10 from "./assets/audio/serie-10.mp3";
+import serie11 from "./assets/audio/serie-11.mp3";
+import serie12 from "./assets/audio/serie-12.mp3";
+import serie13 from "./assets/audio/serie-13.mp3";
+import serie14 from "./assets/audio/serie-14.mp3";
+import serie15 from "./assets/audio/serie-15.mp3";
+import serieLast from "./assets/audio/serie-last.mp3";
 
 function App() {
   
@@ -26,11 +41,45 @@ function App() {
   const [brasGauchePlay] = useSound(brasGauche, {volume: 1});
   const [lesDeuxBrasPlay] = useSound(lesDeuxBras, {volume: 1});
   const [finEntrainementPlay] = useSound(finEntrainement, {volume: 1})
+  const [serie2Play] = useSound(serie2, {volume: 1})
+  const [serie3Play] = useSound(serie3, {volume: 1})
+  const [serie4Play] = useSound(serie4, {volume: 1})
+  const [serie5Play] = useSound(serie5, {volume: 1})
+  const [serie6Play] = useSound(serie6, {volume: 1})
+  const [serie7Play] = useSound(serie7, {volume: 1})
+  const [serie8Play] = useSound(serie8, {volume: 1})
+  const [serie9Play] = useSound(serie9, {volume: 1})
+  const [serie10Play] = useSound(serie10, {volume: 1})
+  const [serie11Play] = useSound(serie11, {volume: 1})
+  const [serie12Play] = useSound(serie12, {volume: 1})
+  const [serie13Play] = useSound(serie13, {volume: 1})
+  const [serie14Play] = useSound(serie14, {volume: 1})
+  const [serie15Play] = useSound(serie15, {volume: 1})
+  const [serieLastPlay] = useSound(serieLast, {volume: 1})
+
 
   const MOVES = [
     {name:"Bras droit", playSound:brasDroitPlay}, 
     {name:"Bras gauche", playSound:brasGauchePlay}, 
     {name:"Les deux bras", playSound:lesDeuxBrasPlay}
+  ];
+
+  const SERIES = [
+    {number:2, playSound:serie2Play},
+    {number:3, playSound:serie3Play},
+    {number:4, playSound:serie4Play},
+    {number:5, playSound:serie5Play},
+    {number:6, playSound:serie6Play},
+    {number:7, playSound:serie7Play},
+    {number:8, playSound:serie8Play},
+    {number:9, playSound:serie9Play},
+    {number:10, playSound:serie10Play},
+    {number:11, playSound:serie11Play},
+    {number:12, playSound:serie12Play},
+    {number:13, playSound:serie13Play},
+    {number:14, playSound:serie14Play},
+    {number:15, playSound:serie15Play},
+    {number:100, playSound:serieLastPlay},
   ];
 
 
@@ -57,6 +106,13 @@ function App() {
               finEntrainementPlay();
             } else {
               setRepetitionNbr(repetitionNbr_);
+              window.setTimeout(() => {
+                if(repetitionNbr_ === formData.repetitionNbr) {
+                  SERIES[SERIES.length-1].playSound();
+                } else {
+                  SERIES[repetitionNbr_-2].playSound();
+                }
+              }, 2000);
             }
         } else {
           moveIndex_++;
