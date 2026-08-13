@@ -25,12 +25,17 @@ import serie13 from "./assets/audio/serie-13.mp3";
 import serie14 from "./assets/audio/serie-14.mp3";
 import serie15 from "./assets/audio/serie-15.mp3";
 import serieLast from "./assets/audio/serie-last.mp3";
+import brasDroitImg from "./assets/bras-droit.webp";
+import brasGaucheImg from "./assets/bras-gauche.webp";
+import lesDeuxBrasImg from "./assets/les-deux-bras.webp";
+
 
 function App() {
   
   const isOnline = useOnlineStatus();
   const [sessionHasStarted, setSessionHasStarted] = useState(false);
   const [sessionIsOver, setSessionIsOver] = useState(false);
+  const [currentImage, setCurrentImage] = useState(null);
 
   const [formData, setFormData] = useState({seconds: 30, repetitionNbr: 5});
   const [moveIndex, setMoveIndex] = useState(0);
@@ -59,9 +64,9 @@ function App() {
 
 
   const MOVES = [
-    {name:"Bras droit", playSound:brasDroitPlay}, 
-    {name:"Bras gauche", playSound:brasGauchePlay}, 
-    {name:"Les deux bras", playSound:lesDeuxBrasPlay}
+    {name:"Bras droit", playSound:brasDroitPlay, img: brasDroitImg}, 
+    {name:"Bras gauche", playSound:brasGauchePlay, img: brasGaucheImg}, 
+    {name:"Les deux bras", playSound:lesDeuxBrasPlay, img: lesDeuxBrasImg}
   ];
 
   const SERIES = [
@@ -94,6 +99,7 @@ function App() {
       if(timeLeft_ === formData.seconds) {
         setMoveIndex(moveIndex_);
         MOVES[moveIndex_].playSound()
+        setCurrentImage( MOVES[moveIndex_].img);
       }
       timeLeft_--;
       if(timeLeft_ < 0) {
@@ -167,8 +173,9 @@ function App() {
             <div className='sessionCtnr'
             >
               <h1>Session {repetitionNbr} / {formData.repetitionNbr}</h1>
+              <p className='timer'>{timeLeft}<span>s</span></p>
               <div className='timerSection'>
-                <p className='timer'>{timeLeft}</p>
+                <img src={currentImage} alt="" />
                 <p className='sessionName'>{MOVES[moveIndex%MOVES.length].name}</p>
               </div>
             </div>

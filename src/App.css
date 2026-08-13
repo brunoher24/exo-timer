@@ -41,9 +41,22 @@ form input[type="submit"] {
 }
 
 .sessionCtnr {
-    height: 90vh;
+    height: 70vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    padding-top: 32px;
+}
+
+.sessionCtnr .timer {
+  font-size: 72px;
+}
+.sessionCtnr .timer span {
+  font-size: 40px;
+}
+
+.sessionCtnr img {
+    width: 1152px;
+    max-width: 90%;
 }
